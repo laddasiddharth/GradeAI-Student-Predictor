@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Data and Models
+student_real.csv
+model_artifacts/
+
+# Visualizations (Optional: keep if you want them on GitHub)
+# correlation_heatmap.png
+# feature_importance.png
+# performance_comparison.png
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+.gemini/

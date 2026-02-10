@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GradeAI | Premium Student Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="background-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+      <header class="hero">
+        <h1 class="glitch-text" data-text="GradeAI">GradeAI</h1>
+        <p class="subtitle">
+          Predict academic paths with artificial intelligence.
+        </p>
+      </header>
+
+      <section class="predictor-card">
+        <div class="glass-header">
+          <h2>Student Profile</h2>
+          <div class="pulse-icon"></div>
+        </div>
+
+        <form id="predictor-form" class="form-grid">
+          <div class="input-group">
+            <label for="age">Age</label>
+            <input
+              type="number"
+              id="age"
+              min="15"
+              max="22"
+              placeholder="e.g. 17"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="sex">Gender</label>
+            <select id="sex" required>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="F">Female</option>
+              <option value="M">Male</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="studytime">Weekly Study Time</label>
+            <select id="studytime" required>
+              <option value="" disabled selected>Select Time</option>
+              <option value="1">< 2 hours</option>
+              <option value="2">2 - 5 hours</option>
+              <option value="3">5 - 10 hours</option>
+              <option value="4">> 10 hours</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="absences">Absences (0-100)</label>
+            <input type="number" id="absences" min="0" max="100" placeholder="0-100" required />
+          </div>
+
+          <div class="input-group">
+            <label for="failures">Past Failures</label>
+            <input type="number" id="failures" min="0" max="4" placeholder="0-4" required />
+          </div>
+
+          <div class="input-group">
+            <label for="g1">First Period Grade (0-20)</label>
+            <input type="number" id="g1" min="0" max="20" placeholder="0.0" step="0.5" required />
+          </div>
+
+          <div class="input-group">
+            <label for="g2">Second Period Grade (0-20)</label>
+            <input type="number" id="g2" min="0" max="20" placeholder="0.0" step="0.5" required />
+          </div>
+
+          <div class="input-group full-width">
+            <label for="medu">Parental Education Level</label>
+            <select id="medu" required>
+              <option value="" disabled selected>Select Education</option>
+              <option value="0">None</option>
+              <option value="1">Primary Education</option>
+              <option value="2">5th to 9th grade</option>
+              <option value="3">Secondary Education</option>
+              <option value="4">Higher Education</option>
+            </select>
+          </div>
+
+          <button type="submit" class="predict-btn">
+            <span>Calculate Grade</span>
+            <div class="btn-shine"></div>
+          </button>
+        </form>
+      </section>
+
+      <section id="result-section" class="result-container hidden">
+        <div class="result-circle">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" class="bg-circle"></circle>
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              class="progress-circle"
+              id="score-progress"
+            ></circle>
+          </svg>
+          <div class="score-overlay">
+            <span id="predicted-score">--</span>
+            <label>Result / 20</label>
+          </div>
+        </div>
+        <div class="result-details">
+          <h3 id="result-status">Analyzing...</h3>
+          <p id="accuracy-note">Confidence: {{ confidence }} (Random Forest)</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
